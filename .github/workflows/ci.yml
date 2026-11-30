@@ -54,8 +54,15 @@ jobs:
       - name: Select micro:bit target
         run: npx pxt target microbit
 
+      # pxt downloads the unbdev-board dependency through the GitHub API.
+      # Anonymous calls from shared runners hit the rate limit and fail with
+      # HTTP 403, so pass the workflow token (pxt reads GITHUB_TOKEN).
       - name: Install extension dependencies
         run: npx pxt install
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build extension and compile tests
         run: npx pxt test
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
