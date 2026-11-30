@@ -1,0 +1,15 @@
+{
+    "name": "pxt-unbdev-water",
+    "version": "0.1.0",
+    "private": true,
+    "scripts": {
+        "build": "pxt build",
+        "test": "pxt test"
+    },
+    "devDependencies": {
+        "pxt": "0.5.1"
+    },
+    "dependencies": {
+        "pxt-microbit": "^9.1.2"
+    }
+}
