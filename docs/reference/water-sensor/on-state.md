@@ -3,7 +3,7 @@
 Run code when the water sensor becomes wet or dry.
 
 ```sig
-sensor.onWaterState(UNBdevWaterSensor.WaterState.Wet, function () {})
+UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2).onWaterState(UNBdevWaterSensor.WaterState.Wet, function () {})
 ```
 
 ## Parameters
@@ -13,17 +13,26 @@ sensor.onWaterState(UNBdevWaterSensor.WaterState.Wet, function () {})
 
 ## Usage notes
 
-The first **on becomes** block starts a background check that reads the
-sensor every 100 ms. The event fires once per change, whether the background
-check or another water sensor block saw the change first. The sensor starts
-dry, so a sensor that is already in water fires **wet** once when the program
-starts. Each handler runs in its own background fiber. Placing a second
-**on becomes** block for the same state replaces the first.
+* Put the **set sensor to UNBdev.board water sensor** block in **on start**.
+  This event is set up after **on start** finishes, so the sensor exists by
+  then.
+* The first **on becomes** block starts a background check that reads the
+  sensor every 100 ms. You do not need a **forever** loop for the event to
+  work.
+* The event runs **once per change**, not over and over while the sensor
+  stays wet.
+* The sensor starts **dry**, so a sensor that is already in water runs the
+  **wet** event once when the program starts.
+* Wet and dry use the wet threshold, with a 20-point gap so the events do not
+  flicker. See **is wet**.
+* Each handler runs in the background, so a long handler does not stop the
+  readings. A second **on becomes** block for the same state replaces the
+  first.
 
 ## Example
 
-Water sensor behavior remains pending physical validation against the
-identified board. This example describes the implemented API.
+Beep and show an umbrella when the sensor gets wet; clear the screen when it
+dries.
 
 ```blocks
 let sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
@@ -35,6 +44,18 @@ sensor.onWaterState(UNBdevWaterSensor.WaterState.Dry, function () {
     basic.clearScreen()
 })
 ```
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| Warning triangle on the event block | Remove the extension from the project and add it again to get the latest version. |
+| The event never runs | Check the wiring with **water reading**, then set the threshold between your dry and wet numbers. |
+| The event runs too early or too late | Raise or lower **set wet threshold**. |
+
+## See also
+
+**is wet**, **set wet threshold**, **water reading**
 
 ```package
 unbdev-water=github:UNB-ECE/pxt-unbdev-water

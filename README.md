@@ -77,8 +77,8 @@ events, a servo example, troubleshooting, and the physical verification list.
 ## Verification status
 
 The extension and its routing, level, and wet/dry tests compile with
-`pxt test`, which type-checks the assertions in `test.ts` but does not execute
-them. Physical behavior remains pending:
+`pxt test`. That only type-checks `test.ts`, so `npm run asserts` (also run in
+CI) executes its assertions in Node. Physical behavior remains pending:
 
 * raw readings dry and at the sensor's line on P0, P1, and P2;
 * the default calibration against at least two sensor modules;

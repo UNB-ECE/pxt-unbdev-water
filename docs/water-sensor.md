@@ -35,8 +35,8 @@ contacts beside them), labelled **GND, P0, P1, P2, P8, 3.3V**.
 
 Open the **UNBdev.board Water Sensor** category and place the create block:
 
-* **UNBdev.board water sensor on P0/P1/P2** — creates an instance and its
-  variable.
+* **UNBdev.board water sensor on P0/P1/P2** — creates an instance and a
+  variable called **sensor**. Put it in **on start**.
 * **water reading** — the raw averaged reading, 0 (dry) to 1023.
 * **water level (%)** — the reading as a percentage between the dry and wet
   calibration readings.
@@ -100,7 +100,11 @@ the wet reading, are ignored and the previous calibration is kept.
 A dry sensor becomes wet when the reading goes **above** the threshold. A wet
 sensor becomes dry only when the reading falls more than 20 below the
 threshold. That gap stops a reading that sits on the threshold from firing
-the wet and dry events over and over.
+the wet and dry events over and over. With a threshold below 20 the gap would
+reach below 0, so the sensor then becomes dry at a reading of 0.
+
+MakeCode sets up the **on becomes** events after **on start**, so the create
+block in **on start** has made the sensor before the events use it.
 
 **is wet**, **water reading**, and **water level** all update the same state,
 and so does the background check that starts with the first **on becomes**
@@ -170,10 +174,10 @@ water sensor and servo test program in `unb-tutorials`. The extension adds:
 ## Verification status
 
 The block and TypeScript APIs compile against the micro:bit MakeCode target
-with `unbdev-board` v0.3.0, which limits projects to micro:bit V2. `pxt test` compiles the pure routing, level,
-and wet/dry tests in `test.ts`; it type-checks the assertions but does not
-execute them. Physical
-behavior remains **pending** and must be recorded before this module is
+with `unbdev-board` v0.3.0, which limits projects to micro:bit V2. `pxt test`
+compiles the pure routing, level, and wet/dry tests in `test.ts`, and
+`scripts/run-asserts.cjs` executes their assertions in Node; CI runs both.
+Physical behavior remains **pending** and must be recorded before this module is
 described as a supported sensor:
 
 * raw readings dry and at the sensor's line on P0, P1, and P2;

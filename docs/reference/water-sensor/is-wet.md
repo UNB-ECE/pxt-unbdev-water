@@ -3,7 +3,7 @@
 Check whether the water sensor is reporting water.
 
 ```sig
-sensor.isWet()
+UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2).isWet()
 ```
 
 ## Returns
@@ -12,15 +12,20 @@ sensor.isWet()
 
 ## Usage notes
 
-A dry sensor becomes wet when the reading goes above the wet threshold (300 by
-default). A wet sensor becomes dry only when the reading falls more than 20
-below the threshold, so a reading sitting on the threshold does not flicker
-between the two. This block takes a new reading each time it runs.
+The decision uses the raw **water reading** and the wet threshold (300 by
+default), not the **water level** percentage:
+
+* A **dry** sensor becomes **wet** when the reading goes **above** the
+  threshold.
+* A **wet** sensor becomes **dry** only when the reading falls more than
+  **20 below** the threshold.
+
+That gap stops a reading that sits right on the threshold from flickering
+between wet and dry. This block takes a new reading each time it runs.
 
 ## Example
 
-Water sensor behavior remains pending physical validation against the
-identified board. This example describes the implemented API.
+Show an umbrella while the sensor is wet.
 
 ```blocks
 let sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
@@ -33,6 +38,10 @@ basic.forever(function () {
     basic.pause(100)
 })
 ```
+
+## See also
+
+**set wet threshold**, **on sensor becomes wet/dry**, **water reading**
 
 ```package
 unbdev-water=github:UNB-ECE/pxt-unbdev-water

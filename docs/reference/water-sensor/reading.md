@@ -3,26 +3,37 @@
 Read the raw value from the water sensor.
 
 ```sig
-sensor.reading()
+UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2).reading()
 ```
 
 ## Returns
 
-* A number from **0** (dry) to **1023**: the average of several analog
-  samples. With the sensor on 3.3V, a sensor in water up to its line usually
-  reads a few hundred.
+* A whole number from **0** (dry) to **1023**: the average of several analog
+  samples. On 3.3V, a sensor dipped up to its line usually reads a few
+  hundred.
 
 ## Usage notes
 
-Each call averages the number of samples set by **average … samples per
-reading** (5 by default, 5 ms apart). Use this block to find the numbers for
-**calibrate** and **set wet threshold**. Every reading also updates the wet/dry
-state, so it can fire the **on becomes wet/dry** events.
+Use this block to find your sensor's own numbers for **calibrate** and
+**set wet threshold**:
+
+1. Send the reading to the Data Viewer or show it on the screen.
+2. Write down the number with the sensor **dry**.
+3. Write down the number with the sensor dipped **up to its line**.
+
+Each reading averages 5 samples, 5 ms apart (change this with **average …
+samples per reading**). Every reading also updates the wet/dry state, so it
+can fire the **on sensor becomes wet/dry** events.
+
+| You see | It means |
+|---|---|
+| About **0** in water | **S** is not on the chosen terminal, or **+** is not on **3.3V**. |
+| A high number when dry | The sensor is still wet or dirty. Dry and wipe it. |
 
 ## Example
 
-Water sensor behavior remains pending physical validation against the
-identified board. This example describes the implemented API.
+Send the reading to the Data Viewer. Click **Show data** under the simulator,
+or on the device after downloading, to see the graph.
 
 ```blocks
 let sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
@@ -31,6 +42,11 @@ basic.forever(function () {
     basic.pause(100)
 })
 ```
+
+## See also
+
+**water level**, **calibrate**, **set wet threshold**, **average … samples per
+reading**
 
 ```package
 unbdev-water=github:UNB-ECE/pxt-unbdev-water

@@ -78,10 +78,13 @@ namespace UNBdevWaterSensor {
     /**
      * The wet/dry state after a new reading. A dry sensor becomes wet above
      * the threshold; a wet sensor becomes dry below threshold - HYSTERESIS.
+     * With a threshold below HYSTERESIS that point would be below 0, which no
+     * reading can reach, so a wet sensor would never become dry again: it
+     * then becomes dry at a reading of 0.
      */
     //% blockHidden=true
     export function nextWetState(wasWet: boolean, reading: number, threshold: number): boolean {
-        if (wasWet) return reading >= threshold - HYSTERESIS
+        if (wasWet) return reading >= Math.max(threshold - HYSTERESIS, 1)
         return reading > threshold
     }
 

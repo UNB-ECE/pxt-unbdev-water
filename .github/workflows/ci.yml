@@ -66,3 +66,8 @@ jobs:
         run: npx pxt test
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # `pxt test` only compiles test.ts. Run its assertions so a wrong
+      # result fails the build instead of passing silently.
+      - name: Run test assertions
+        run: node scripts/run-asserts.cjs

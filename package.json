@@ -4,7 +4,8 @@
     "private": true,
     "scripts": {
         "build": "pxt build",
-        "test": "pxt test"
+        "test": "pxt test",
+        "asserts": "node scripts/run-asserts.cjs"
     },
     "devDependencies": {
         "pxt": "0.5.1"

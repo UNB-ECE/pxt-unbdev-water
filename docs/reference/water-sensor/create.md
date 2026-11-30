@@ -6,23 +6,44 @@ Create a water-level sensor on a UNBdev.board pin terminal.
 UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
 ```
 
+The block makes a variable called **sensor** that holds the water sensor. All
+the other water sensor blocks use that variable.
+
 ## Parameters
 
-* **terminal**: The terminal the sensor's **S** wire is connected to, **P0**,
+* **terminal**: the terminal the sensor's **S** wire is connected to: **P0**,
   **P1**, or **P2**. **P2** is the default and the recommended choice.
 
-## Usage notes
+## Returns
 
-The block creates a variable that holds the sensor. Connect **+** to the
-**3.3V** terminal and **-** to **GND**; never power the sensor from **+5V**.
-**P1** is shared with the Servo 2 header and **P0** with the sound output, so
-use them only when those are free. **P8** cannot read an analog voltage and is
-not offered.
+* A water sensor. It starts with the default calibration (dry 20, wet 600) and
+  wet threshold (300).
+
+## Wiring
+
+| Sensor pin | UNBdev.board terminal |
+|---|---|
+| **S** | **P2** (or the terminal chosen in the block) |
+| **+** | **3.3V** |
+| **-** | **GND** |
+
+* Power the sensor from **3.3V**, never **+5V**: on 5V its signal can damage
+  the micro:bit pin. The water sensor does **not** go in a servo header.
+* **P1** is the same wire as the **Servo 2** header, so do not use it while a
+  servo is plugged in there.
+* **P0** also carries the micro:bit's sound, so tones and music disturb the
+  reading.
+* **P8** cannot read an analog voltage and is not offered.
+
+## Put it in on start
+
+Place this block in **on start**, before anything else uses **sensor**. The
+**on sensor becomes wet/dry** blocks are set up after **on start** finishes,
+so the sensor already exists when they start.
 
 ## Example
 
-Water sensor behavior remains pending physical validation against the
-identified board. This example describes the implemented API.
+Show the water level as a number.
 
 ```blocks
 let sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
@@ -31,6 +52,10 @@ basic.forever(function () {
     basic.pause(500)
 })
 ```
+
+## See also
+
+**water reading**, **water level**, **calibrate**, **set wet threshold**
 
 ```package
 unbdev-water=github:UNB-ECE/pxt-unbdev-water
