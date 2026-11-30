@@ -52,12 +52,12 @@ A typical program shows the level as a bar graph and beeps when the sensor
 gets wet:
 
 ```blocks
-let waterSensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
-waterSensor.onWaterState(UNBdevWaterSensor.WaterState.Wet, function () {
+let sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
+sensor.onWaterState(UNBdevWaterSensor.WaterState.Wet, function () {
     music.playTone(Note.C5, music.beat(BeatFraction.Eighth))
 })
 basic.forever(function () {
-    led.plotBarGraph(waterSensor.level(), 100)
+    led.plotBarGraph(sensor.level(), 100)
     basic.pause(100)
 })
 ```
@@ -80,9 +80,9 @@ and every water sample differs, so calibrate before relying on the level:
 1. Send the raw reading to the Data Viewer:
 
    ```blocks
-   let waterSensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
+   let sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
    basic.forever(function () {
-       serial.writeValue("water", waterSensor.reading())
+       serial.writeValue("water", sensor.reading())
        basic.pause(100)
    })
    ```
@@ -115,15 +115,15 @@ blocks. The servo on the Servo 2 header (P1) follows the level, and the
 screen shows an umbrella while the sensor is wet.
 
 ```typescript
-const waterSensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
-waterSensor.calibrate(20, 600)
-waterSensor.setThreshold(300)
-waterSensor.onWaterState(UNBdevWaterSensor.WaterState.Wet, function () {
+const sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
+sensor.calibrate(20, 600)
+sensor.setThreshold(300)
+sensor.onWaterState(UNBdevWaterSensor.WaterState.Wet, function () {
     music.playTone(Note.C5, music.beat(BeatFraction.Eighth))
 })
 let lastAngle = -1
 basic.forever(function () {
-    const level = waterSensor.level()
+    const level = sensor.level()
     const angle = Math.round(level * 180 / 100)
     serial.writeValue("water", level)
     // Ignore small changes so sensor noise does not make the servo buzz.
@@ -131,7 +131,7 @@ basic.forever(function () {
         pins.servoWritePin(AnalogPin.P1, angle)
         lastAngle = angle
     }
-    if (waterSensor.isWet()) {
+    if (sensor.isWet()) {
         basic.showIcon(IconNames.Umbrella)
     } else {
         led.plotBarGraph(level, 100)
@@ -151,6 +151,7 @@ must be plugged in and switched on.
 | Reading is high when dry | The sensor is wet or dirty; dry and wipe it. |
 | Reading jumps around | Increase the samples per reading, and keep music and tones off **P0**. |
 | Servo jitters or the board resets | The servo needs the power adapter. |
+| Sad face or error code at start (JavaScript) | The `createWaterSensor` line must come **before** any `onWaterState` line. In Blocks, put the create block in **on start**. |
 
 ## Provenance
 

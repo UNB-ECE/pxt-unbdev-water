@@ -3,7 +3,7 @@
 Read the water level as a percentage of the calibrated range.
 
 ```sig
-waterSensor.level()
+sensor.level()
 ```
 
 ## Returns
@@ -23,9 +23,9 @@ Water sensor behavior remains pending physical validation against the
 identified board. This example describes the implemented API.
 
 ```blocks
-let waterSensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
+let sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
 basic.forever(function () {
-    led.plotBarGraph(waterSensor.level(), 100)
+    led.plotBarGraph(sensor.level(), 100)
     basic.pause(100)
 })
 ```

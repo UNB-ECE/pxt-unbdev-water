@@ -3,7 +3,7 @@
 Check whether the water sensor is reporting water.
 
 ```sig
-waterSensor.isWet()
+sensor.isWet()
 ```
 
 ## Returns
@@ -23,9 +23,9 @@ Water sensor behavior remains pending physical validation against the
 identified board. This example describes the implemented API.
 
 ```blocks
-let waterSensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
+let sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
 basic.forever(function () {
-    if (waterSensor.isWet()) {
+    if (sensor.isWet()) {
         basic.showIcon(IconNames.Umbrella)
     } else {
         basic.clearScreen()

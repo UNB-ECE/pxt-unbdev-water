@@ -3,7 +3,7 @@
 Run code when the water sensor becomes wet or dry.
 
 ```sig
-waterSensor.onWaterState(UNBdevWaterSensor.WaterState.Wet, function () {})
+sensor.onWaterState(UNBdevWaterSensor.WaterState.Wet, function () {})
 ```
 
 ## Parameters
@@ -26,12 +26,12 @@ Water sensor behavior remains pending physical validation against the
 identified board. This example describes the implemented API.
 
 ```blocks
-let waterSensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
-waterSensor.onWaterState(UNBdevWaterSensor.WaterState.Wet, function () {
+let sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
+sensor.onWaterState(UNBdevWaterSensor.WaterState.Wet, function () {
     music.playTone(Note.C5, music.beat(BeatFraction.Eighth))
     basic.showIcon(IconNames.Umbrella)
 })
-waterSensor.onWaterState(UNBdevWaterSensor.WaterState.Dry, function () {
+sensor.onWaterState(UNBdevWaterSensor.WaterState.Dry, function () {
     basic.clearScreen()
 })
 ```

@@ -25,9 +25,9 @@ Water sensor behavior remains pending physical validation against the
 identified board. This example describes the implemented API.
 
 ```blocks
-let waterSensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
+let sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
 basic.forever(function () {
-    basic.showNumber(waterSensor.level())
+    basic.showNumber(sensor.level())
     basic.pause(500)
 })
 ```

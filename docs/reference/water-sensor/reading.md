@@ -3,7 +3,7 @@
 Read the raw value from the water sensor.
 
 ```sig
-waterSensor.reading()
+sensor.reading()
 ```
 
 ## Returns
@@ -25,9 +25,9 @@ Water sensor behavior remains pending physical validation against the
 identified board. This example describes the implemented API.
 
 ```blocks
-let waterSensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
+let sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
 basic.forever(function () {
-    serial.writeValue("water", waterSensor.reading())
+    serial.writeValue("water", sensor.reading())
     basic.pause(100)
 })
 ```

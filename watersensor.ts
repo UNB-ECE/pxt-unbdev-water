@@ -146,8 +146,12 @@ namespace UNBdevWaterSensor {
         }
 
         /** Run code when the sensor becomes wet or dry. */
+        // afterOnStart: MakeCode otherwise emits event blocks before "on
+        // start", so the handler would be registered on a sensor variable
+        // that is still null and the program would stop with an error.
         //% blockId=unbdev_water_on_state
         //% block="on $this becomes $state"
+        //% afterOnStart=true
         //% group="Events"
         //% weight=70
         //% help=github:unbdev-water/docs/reference/water-sensor/on-state
@@ -226,7 +230,7 @@ namespace UNBdevWaterSensor {
     //% blockId=unbdev_water_create
     //% block="UNBdev.board water sensor on $terminal"
     //% terminal.defl=UNBdevWaterSensor.Terminal.P2
-    //% blockSetVariable="waterSensor"
+    //% blockSetVariable="sensor"
     //% group="Read"
     //% weight=100
     //% help=github:unbdev-water/docs/reference/water-sensor/create

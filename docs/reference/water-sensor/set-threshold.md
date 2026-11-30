@@ -3,7 +3,7 @@
 Set the raw reading above which the water sensor counts as wet.
 
 ```sig
-waterSensor.setThreshold(300)
+sensor.setThreshold(300)
 ```
 
 ## Parameters
@@ -21,9 +21,9 @@ threshold.
 ## Example
 
 ```blocks
-let waterSensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
-waterSensor.setThreshold(150)
-waterSensor.onWaterState(UNBdevWaterSensor.WaterState.Wet, function () {
+let sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
+sensor.setThreshold(150)
+sensor.onWaterState(UNBdevWaterSensor.WaterState.Wet, function () {
     basic.showIcon(IconNames.Umbrella)
 })
 ```

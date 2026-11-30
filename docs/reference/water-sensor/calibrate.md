@@ -3,7 +3,7 @@
 Set the raw readings that mean dry (0 %) and fully wet (100 %).
 
 ```sig
-waterSensor.calibrate(20, 600)
+sensor.calibrate(20, 600)
 ```
 
 ## Parameters
@@ -23,10 +23,10 @@ kept. Calibration changes only **water level**; the wet/dry decision uses
 ## Example
 
 ```blocks
-let waterSensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
-waterSensor.calibrate(15, 520)
+let sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
+sensor.calibrate(15, 520)
 basic.forever(function () {
-    basic.showNumber(waterSensor.level())
+    basic.showNumber(sensor.level())
 })
 ```
 

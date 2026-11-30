@@ -38,12 +38,12 @@ After import, the **UNBdev.board Water Sensor** category provides:
 A typical program:
 
 ```blocks
-let waterSensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
-waterSensor.onWaterState(UNBdevWaterSensor.WaterState.Wet, function () {
+let sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
+sensor.onWaterState(UNBdevWaterSensor.WaterState.Wet, function () {
     music.playTone(Note.C5, music.beat(BeatFraction.Eighth))
 })
 basic.forever(function () {
-    led.plotBarGraph(waterSensor.level(), 100)
+    led.plotBarGraph(sensor.level(), 100)
     basic.pause(100)
 })
 ```

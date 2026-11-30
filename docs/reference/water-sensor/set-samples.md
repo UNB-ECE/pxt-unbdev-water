@@ -3,7 +3,7 @@
 Set how many analog samples each water sensor reading averages.
 
 ```sig
-waterSensor.setSamples(5)
+sensor.setSamples(5)
 ```
 
 ## Parameters
@@ -20,10 +20,10 @@ take about 100 ms.
 ## Example
 
 ```blocks
-let waterSensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
-waterSensor.setSamples(10)
+let sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
+sensor.setSamples(10)
 basic.forever(function () {
-    serial.writeValue("water", waterSensor.reading())
+    serial.writeValue("water", sensor.reading())
 })
 ```
 

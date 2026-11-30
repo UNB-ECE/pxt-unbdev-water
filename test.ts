@@ -37,18 +37,18 @@ control.assert(!UNBdevWaterSensor.nextWetState(true, T - H - 1, T), "Water below
 
 // Compile the public API without performing hardware I/O.
 if (false) {
-    const waterSensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
-    waterSensor.calibrate(20, 600)
-    waterSensor.setThreshold(300)
-    waterSensor.setSamples(5)
-    waterSensor.onWaterState(UNBdevWaterSensor.WaterState.Wet, function () {
+    const sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
+    sensor.calibrate(20, 600)
+    sensor.setThreshold(300)
+    sensor.setSamples(5)
+    sensor.onWaterState(UNBdevWaterSensor.WaterState.Wet, function () {
         music.playTone(Note.C5, music.beat(BeatFraction.Eighth))
     })
-    waterSensor.onWaterState(UNBdevWaterSensor.WaterState.Dry, function () {
+    sensor.onWaterState(UNBdevWaterSensor.WaterState.Dry, function () {
         basic.clearScreen()
     })
-    const raw = waterSensor.reading()
-    const level = waterSensor.level()
-    if (waterSensor.isWet()) basic.showIcon(IconNames.Umbrella)
+    const raw = sensor.reading()
+    const level = sensor.level()
+    if (sensor.isWet()) basic.showIcon(IconNames.Umbrella)
     basic.showNumber(raw + level)
 }
