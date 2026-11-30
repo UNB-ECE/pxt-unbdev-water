@@ -7,13 +7,19 @@ to the **P0**, **P1**, or **P2** pin terminal.
 
 This is a sensor extension, separate from the base
 [`pxt-unbdev-board`](https://github.com/UNB-ECE/pxt-unbdev-board) extension.
-Unlike the Click sensors it reads the micro:bit's own analog input, so it
-needs no routed controller transport and depends only on `core`.
+Like the other UNBdev.board sensor extensions it depends on the board
+package, so importing it also installs that package and the project is
+micro:bit V2 only. The sensor itself is read with the micro:bit's own analog
+input, not the routed controller transport.
 
 ## Import
 
 Add `https://github.com/UNB-ECE/pxt-unbdev-water` in the MakeCode Extensions
-dialog.
+dialog. The package declares:
+
+```json
+"unbdev-board": "github:unb-ece/pxt-unbdev-board#v0.3.0"
+```
 
 ## Blocks
 

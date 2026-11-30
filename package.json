@@ -8,8 +8,5 @@
     },
     "devDependencies": {
         "pxt": "0.5.1"
-    },
-    "dependencies": {
-        "pxt-microbit": "^9.1.2"
     }
 }

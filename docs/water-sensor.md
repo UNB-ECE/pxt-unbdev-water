@@ -169,7 +169,7 @@ water sensor and servo test program in `unb-tutorials`. The extension adds:
 ## Verification status
 
 The block and TypeScript APIs compile against the micro:bit MakeCode target
-for both micro:bit V1 and V2. `pxt test` compiles the pure routing, level,
+with `unbdev-board` v0.3.0, which limits projects to micro:bit V2. `pxt test` compiles the pure routing, level,
 and wet/dry tests in `test.ts`; it type-checks the assertions but does not
 execute them. Physical
 behavior remains **pending** and must be recorded before this module is

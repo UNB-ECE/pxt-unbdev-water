@@ -4,7 +4,8 @@
     "description": "Water-level sensor blocks for UNBdev.board pin terminals",
     "license": "MIT",
     "dependencies": {
-        "core": "*"
+        "core": "*",
+        "unbdev-board": "github:unb-ece/pxt-unbdev-board#v0.3.0"
     },
     "files": [
         "watersensor.ts",
@@ -24,5 +25,8 @@
     "public": true,
     "supportedTargets": [
         "microbit"
+    ],
+    "disablesVariants": [
+        "mbdal"
     ]
 }
