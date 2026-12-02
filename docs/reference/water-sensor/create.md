@@ -29,8 +29,8 @@ the other water sensor blocks use that variable.
 
 * Power the sensor from **3.3V**, never **+5V**: on 5V its signal can damage
   the micro:bit pin. The water sensor does **not** go in a servo header.
-* **P1** is the same wire as the **Servo 2** header, so do not use it while a
-  servo is plugged in there.
+* Each of **P0**, **P1** and **P2** is also wired to a servo header. Do not
+  use a pin whose servo header has a servo or other device plugged in.
 * **P0** also carries the micro:bit's sound, so tones and music disturb the
   reading.
 * **P8** cannot read an analog voltage and is not offered.

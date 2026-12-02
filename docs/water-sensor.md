@@ -23,10 +23,10 @@ contacts beside them), labelled **GND, P0, P1, P2, P8, 3.3V**.
 * Power the sensor from **3.3V**, not **+5V**. On 3.3V its **S** wire never
   goes above 3.3 V, which is safe for the micro:bit pin. On 5V it can damage
   the pin.
-* **P2** is the recommended terminal. **P1** is the same wire as the Servo 2
-  header, so it cannot be used while a servo is plugged in there. **P0** also
-  carries the micro:bit's sound output, so tones and music disturb the
-  reading.
+* **P2** is the recommended terminal. Each of **P0**, **P1** and **P2** is
+  also wired to a servo header, so do not use a pin whose servo header has a
+  servo plugged in. **P0** also carries the micro:bit's sound output, so tones
+  and music disturb the reading.
 * **P8** is not offered: it cannot read an analog voltage.
 * The traces corrode if left powered in water. Dip the sensor, test, and dry
   it.
