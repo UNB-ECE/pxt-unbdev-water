@@ -13,7 +13,7 @@ UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2).level()
 
 ## Usage notes
 
-The level is a straight line between the two **calibrate** readings (dry 20
+The level is a straight line between the dry and wet readings from **set dry and wet readings** (dry 20
 and wet 600 by default):
 
 ```
@@ -38,7 +38,7 @@ basic.forever(function () {
 
 ## See also
 
-**water reading**, **calibrate**, **is wet**
+**raw reading**, **set dry and wet readings**, **is sensor wet?**
 
 ```package
 unbdev-water=github:UNB-ECE/pxt-unbdev-water

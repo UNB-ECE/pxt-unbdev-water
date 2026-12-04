@@ -38,7 +38,7 @@ the other water sensor blocks use that variable.
 ## Put it in on start
 
 Place this block in **on start**, before anything else uses **sensor**. The
-**on sensor becomes wet/dry** blocks are set up after **on start** finishes,
+**on sensor getting wet / drying out** blocks are set up after **on start** finishes,
 so the sensor already exists when they start.
 
 ## Example
@@ -55,7 +55,7 @@ basic.forever(function () {
 
 ## See also
 
-**water reading**, **water level**, **calibrate**, **set wet threshold**
+**raw reading**, **water level**, **set dry and wet readings**, **count sensor as wet above …**
 
 ```package
 unbdev-water=github:UNB-ECE/pxt-unbdev-water

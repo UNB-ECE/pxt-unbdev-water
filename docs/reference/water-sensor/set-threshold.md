@@ -1,4 +1,4 @@
-# Set wet threshold
+# Count as wet above
 
 Set the raw reading above which the water sensor counts as wet.
 
@@ -8,13 +8,13 @@ UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2).setThreshold(
 
 ## Parameters
 
-* **threshold**: a raw **water reading** from 0 to 1023. Default **300**.
+* **threshold**: a raw **raw reading** from 0 to 1023. Default **300**.
   Values outside that range are ignored.
 
 ## Usage notes
 
-The threshold is a raw reading, not a percentage. It controls **is wet** and
-the **on sensor becomes wet/dry** events; it does not change **water level**.
+The threshold is a raw reading, not a percentage. It controls **is sensor wet?** and
+the **on sensor getting wet / drying out** events; it does not change **water level**.
 
 Pick a number halfway between your dry and wet readings. For a sensor that
 reads 40 dry and 500 in water: (40 + 500) ÷ 2 = **270**.
@@ -45,7 +45,7 @@ sensor.onWaterState(UNBdevWaterSensor.WaterState.Dry, function () {
 
 ## See also
 
-**is wet**, **on sensor becomes wet/dry**, **water reading**, **calibrate**
+**is sensor wet?**, **on sensor getting wet / drying out**, **raw reading**, **set dry and wet readings**
 
 ```package
 unbdev-water=github:UNB-ECE/pxt-unbdev-water

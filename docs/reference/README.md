@@ -9,10 +9,10 @@ pending.
 ## Water sensor
 
 * [Create a water sensor](water-sensor/create.md)
-* [Water reading](water-sensor/reading.md)
+* [Raw reading](water-sensor/reading.md)
 * [Water level](water-sensor/level.md)
-* [Is wet](water-sensor/is-wet.md)
-* [On becomes wet or dry](water-sensor/on-state.md)
-* [Calibrate](water-sensor/calibrate.md)
-* [Set wet threshold](water-sensor/set-threshold.md)
-* [Samples per reading](water-sensor/set-samples.md)
+* [Is the sensor wet?](water-sensor/is-wet.md)
+* [On getting wet or drying out](water-sensor/on-state.md)
+* [Set dry and wet readings](water-sensor/calibrate.md)
+* [Count as wet above](water-sensor/set-threshold.md)
+* [Set smoothing](water-sensor/set-samples.md)

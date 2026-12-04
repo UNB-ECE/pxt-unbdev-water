@@ -37,15 +37,15 @@ Open the **UNBdev.board Water Sensor** category and place the create block:
 
 * **UNBdev.board water sensor on P0/P1/P2** — creates an instance and a
   variable called **sensor**. Put it in **on start**.
-* **water reading** — the raw averaged reading, 0 (dry) to 1023.
+* **raw reading** — the raw averaged reading, 0 (dry) to 1023.
 * **water level (%)** — the reading as a percentage between the dry and wet
   calibration readings.
-* **is wet** — `true` above the wet threshold.
-* **on becomes wet/dry** — runs code when the sensor changes state.
-* **calibrate dry … wet …** — the raw readings that mean 0 % and 100 %.
-* **set wet threshold** — the raw reading above which the sensor counts as
+* **is sensor wet?** — `true` above the wet threshold.
+* **on sensor getting wet / drying out** — runs code when the sensor changes state.
+* **set dry and wet readings** — the raw readings that mean 0 % and 100 %.
+* **count sensor as wet above …** — the raw reading above which the sensor counts as
   wet.
-* **average … samples per reading** (advanced) — how many samples each
+* **set sensor smoothing to … readings** (advanced) — how many samples each
   reading averages.
 
 A typical program shows the level as a bar graph and beeps when the sensor
@@ -88,7 +88,7 @@ and every water sample differs, so calibrate before relying on the level:
    ```
 
 2. Note the number with the sensor dry, then with it dipped up to its line.
-3. Put those two numbers in **calibrate dry … wet …** at the start of the
+3. Put those two numbers in **set dry and wet readings** at the start of the
    program, and set the wet threshold somewhere between them.
 
 Readings outside the calibration are clamped, so **water level** is always
@@ -103,11 +103,11 @@ threshold. That gap stops a reading that sits on the threshold from firing
 the wet and dry events over and over. With a threshold below 20 the gap would
 reach below 0, so the sensor then becomes dry at a reading of 0.
 
-MakeCode sets up the **on becomes** events after **on start**, so the create
+MakeCode sets up the **on sensor …** events after **on start**, so the create
 block in **on start** has made the sensor before the events use it.
 
-**is wet**, **water reading**, and **water level** all update the same state,
-and so does the background check that starts with the first **on becomes**
+**is sensor wet?**, **raw reading**, and **water level** all update the same state,
+and so does the background check that starts with the first **on sensor …**
 block (one reading every 100 ms). An event therefore fires once per change,
 whichever of them saw it first. A handler runs in its own background fiber,
 so a long handler does not stop the readings.

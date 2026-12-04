@@ -1,4 +1,4 @@
-# Water reading
+# Raw reading
 
 Read the raw value from the water sensor.
 
@@ -14,16 +14,15 @@ UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2).reading()
 
 ## Usage notes
 
-Use this block to find your sensor's own numbers for **calibrate** and
-**set wet threshold**:
+Use this block to find your sensor's own numbers for **set dry and wet readings** and
+**count sensor as wet above …**:
 
 1. Send the reading to the Data Viewer or show it on the screen.
 2. Write down the number with the sensor **dry**.
 3. Write down the number with the sensor dipped **up to its line**.
 
-Each reading averages 5 samples, 5 ms apart (change this with **average …
-samples per reading**). Every reading also updates the wet/dry state, so it
-can fire the **on sensor becomes wet/dry** events.
+Each reading averages 5 samples, 5 ms apart (change this with **set sensor smoothing to … readings**). Every reading also updates the wet/dry state, so it
+can fire the **on sensor getting wet / drying out** events.
 
 | You see | It means |
 |---|---|
@@ -45,8 +44,7 @@ basic.forever(function () {
 
 ## See also
 
-**water level**, **calibrate**, **set wet threshold**, **average … samples per
-reading**
+**water level**, **set dry and wet readings**, **count sensor as wet above …**, **set sensor smoothing to … readings**
 
 ```package
 unbdev-water=github:UNB-ECE/pxt-unbdev-water

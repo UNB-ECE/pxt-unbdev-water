@@ -1,4 +1,4 @@
-# Is wet
+# Is the sensor wet?
 
 Check whether the water sensor is reporting water.
 
@@ -12,7 +12,7 @@ UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2).isWet()
 
 ## Usage notes
 
-The decision uses the raw **water reading** and the wet threshold (300 by
+The decision uses the raw **raw reading** and the wet threshold (300 by
 default), not the **water level** percentage:
 
 * A **dry** sensor becomes **wet** when the reading goes **above** the
@@ -41,7 +41,7 @@ basic.forever(function () {
 
 ## See also
 
-**set wet threshold**, **on sensor becomes wet/dry**, **water reading**
+**count sensor as wet above …**, **on sensor getting wet / drying out**, **raw reading**
 
 ```package
 unbdev-water=github:UNB-ECE/pxt-unbdev-water

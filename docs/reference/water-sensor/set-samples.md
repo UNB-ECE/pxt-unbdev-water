@@ -1,4 +1,4 @@
-# Samples per reading
+# Set smoothing
 
 Set how many analog samples each water sensor reading averages.
 
@@ -32,7 +32,7 @@ basic.forever(function () {
 
 ## See also
 
-**water reading**
+**raw reading**
 
 ```package
 unbdev-water=github:UNB-ECE/pxt-unbdev-water

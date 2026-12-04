@@ -27,13 +27,13 @@ After import, the **UNBdev.board Water Sensor** category provides:
 
 * **UNBdev.board water sensor on P0/P1/P2** — create an instance and its
   variable.
-* **water reading** — the raw averaged reading, 0 (dry) to 1023.
+* **raw reading** — the raw averaged reading, 0 (dry) to 1023.
 * **water level (%)** — the reading scaled between the dry and wet
   calibration, 0 to 100.
-* **is wet** — `true` above the wet threshold.
-* **on becomes wet/dry** — run code when the sensor changes state.
-* **calibrate dry … wet …** and **set wet threshold** — tune the sensor.
-* **average … samples per reading** (advanced) — smoothing.
+* **is sensor wet?** — `true` above the wet threshold.
+* **on sensor getting wet / drying out** — run code when the sensor changes state.
+* **set dry and wet readings** and **count sensor as wet above …** — tune the sensor.
+* **set sensor smoothing to … readings** (advanced) — smoothing.
 
 A typical program:
 

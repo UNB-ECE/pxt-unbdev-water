@@ -16,7 +16,7 @@
  */
 //% color=#1E88E5 icon="" block="UNBdev.board Water Sensor"
 //% weight=370
-//% groups='["Read", "Events", "Calibrate"]'
+//% groups='["Read", "Events", "Setup"]'
 namespace UNBdevWaterSensor {
     /** UNBdev.board pin terminals that can read an analog voltage. */
     export enum Terminal {
@@ -30,9 +30,9 @@ namespace UNBdevWaterSensor {
 
     /** Whether the sensor is reporting water. */
     export enum WaterState {
-        //% block="wet"
+        //% block="getting wet"
         Wet = 1,
-        //% block="dry"
+        //% block="drying out"
         Dry = 0
     }
 
@@ -112,7 +112,7 @@ namespace UNBdevWaterSensor {
 
         /** Read the averaged raw sensor value, 0 (dry) to 1023. */
         //% blockId=unbdev_water_reading
-        //% block="$this water reading"
+        //% block="$this raw reading"
         //% this.shadow=variables_get this.defl=sensor
         //% group="Read"
         //% weight=90
@@ -141,7 +141,7 @@ namespace UNBdevWaterSensor {
 
         /** Check whether the sensor is reporting water. */
         //% blockId=unbdev_water_is_wet
-        //% block="$this is wet"
+        //% block="is $this wet?"
         //% this.shadow=variables_get this.defl=sensor
         //% group="Read"
         //% weight=80
@@ -156,7 +156,7 @@ namespace UNBdevWaterSensor {
         // start", so the handler would be registered on a sensor variable
         // that is still null and the program would stop with an error.
         //% blockId=unbdev_water_on_state
-        //% block="on $this becomes $state"
+        //% block="on $this $state"
         //% this.shadow=variables_get this.defl=sensor
         //% afterOnStart=true
         //% group="Events"
@@ -173,11 +173,11 @@ namespace UNBdevWaterSensor {
 
         /** Set the raw readings that mean dry (0 %) and fully wet (100 %). */
         //% blockId=unbdev_water_calibrate
-        //% block="$this calibrate dry $dry wet $wet"
+        //% block="set $this dry reading to $dry and wet reading to $wet"
         //% this.shadow=variables_get this.defl=sensor
         //% dry.min=0 dry.max=1023 dry.defl=20
         //% wet.min=0 wet.max=1023 wet.defl=600
-        //% group="Calibrate"
+        //% group="Setup"
         //% weight=40
         //% help=github:unbdev-water/docs/reference/water-sensor/calibrate
         calibrate(dry: number, wet: number): void {
@@ -189,10 +189,10 @@ namespace UNBdevWaterSensor {
 
         /** Set the raw reading above which the sensor counts as wet. */
         //% blockId=unbdev_water_set_threshold
-        //% block="$this set wet threshold to $threshold"
+        //% block="count $this as wet above $threshold"
         //% this.shadow=variables_get this.defl=sensor
         //% threshold.min=0 threshold.max=1023 threshold.defl=300
-        //% group="Calibrate"
+        //% group="Setup"
         //% weight=30
         //% help=github:unbdev-water/docs/reference/water-sensor/set-threshold
         setThreshold(threshold: number): void {
@@ -202,7 +202,7 @@ namespace UNBdevWaterSensor {
 
         /** Set how many samples each reading averages. */
         //% blockId=unbdev_water_set_samples
-        //% block="$this average $count samples per reading"
+        //% block="set $this smoothing to $count readings"
         //% this.shadow=variables_get this.defl=sensor
         //% count.min=1 count.max=20 count.defl=5
         //% advanced=true
