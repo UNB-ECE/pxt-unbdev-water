@@ -14,10 +14,10 @@
  * Physical behavior remains pending verification against the board; see
  * docs/water-sensor.md for the acceptance gate.
  */
-//% color=#1E88E5 icon="" block="UNBdev.board Water Sensor"
+//% color=#1E88E5 icon="" block="UNBdev.board Water"
 //% weight=370
 //% groups='["Read", "Events", "Setup"]'
-namespace UNBdevWaterSensor {
+namespace UNBdevWater {
     /** UNBdev.board pin terminals that can read an analog voltage. */
     export enum Terminal {
         //% block="P0"
@@ -40,16 +40,16 @@ namespace UNBdevWaterSensor {
     export const DEFAULT_DRY_READING = 20
     /** Raw reading with the sensor in water up to its line. */
     export const DEFAULT_WET_READING = 600
-    /** Readings above this count as wet. */
-    export const DEFAULT_WET_THRESHOLD = 300
+    /** Above this water level (%) the sensor counts as wet. */
+    export const DEFAULT_WET_THRESHOLD = 50
     /** Readings averaged per measurement, to smooth out noise. */
     export const DEFAULT_SAMPLES = 5
     /**
-     * A wet sensor must fall this far below the threshold before it counts
-     * as dry again, so a reading that sits on the threshold does not fire the
-     * wet and dry events over and over.
+     * A wet sensor's level must fall this many percent below the threshold
+     * before it counts as dry again, so a level that sits on the threshold
+     * does not fire the wet and dry events over and over.
      */
-    export const HYSTERESIS = 20
+    export const HYSTERESIS = 5
 
     const MAX_READING = 1023
     const MAX_SAMPLES = 20
@@ -76,16 +76,16 @@ namespace UNBdevWaterSensor {
     }
 
     /**
-     * The wet/dry state after a new reading. A dry sensor becomes wet above
-     * the threshold; a wet sensor becomes dry below threshold - HYSTERESIS.
-     * With a threshold below HYSTERESIS that point would be below 0, which no
-     * reading can reach, so a wet sensor would never become dry again: it
-     * then becomes dry at a reading of 0.
+     * The wet/dry state after a new water level (%). A dry sensor becomes wet
+     * above the threshold; a wet sensor becomes dry below threshold -
+     * HYSTERESIS. With a threshold below HYSTERESIS that point would be below
+     * 0 %, which no level can reach, so a wet sensor would never become dry
+     * again: it then becomes dry at a level of 0 %.
      */
     //% blockHidden=true
-    export function nextWetState(wasWet: boolean, reading: number, threshold: number): boolean {
-        if (wasWet) return reading >= Math.max(threshold - HYSTERESIS, 1)
-        return reading > threshold
+    export function nextWetState(wasWet: boolean, level: number, threshold: number): boolean {
+        if (wasWet) return level >= Math.max(threshold - HYSTERESIS, 1)
+        return level > threshold
     }
 
     /**
@@ -113,10 +113,10 @@ namespace UNBdevWaterSensor {
         /** Read the averaged raw sensor value, 0 (dry) to 1023. */
         //% blockId=unbdev_water_reading
         //% block="$this raw reading"
-        //% this.shadow=variables_get this.defl=sensor
+        //% this.shadow=variables_get this.defl=waterSensor
         //% group="Read"
         //% weight=90
-        //% help=github:unbdev-water/docs/reference/water-sensor/reading
+        //% help=github:unbdev-water/docs/reference/water/reading
         reading(): number {
             let total = 0
             for (let i = 0; i < this.samples; i++) {
@@ -124,17 +124,17 @@ namespace UNBdevWaterSensor {
                 total += pins.analogReadPin(this.pin)
             }
             const value = Math.idiv(total, this.samples)
-            this.updateState(value)
+            this.updateState(levelFromReading(value, this.dryReading, this.wetReading))
             return value
         }
 
         /** Read the water level as a percentage of the calibrated range. */
         //% blockId=unbdev_water_level
         //% block="$this water level (\\%)"
-        //% this.shadow=variables_get this.defl=sensor
+        //% this.shadow=variables_get this.defl=waterSensor
         //% group="Read"
         //% weight=85
-        //% help=github:unbdev-water/docs/reference/water-sensor/level
+        //% help=github:unbdev-water/docs/reference/water/level
         level(): number {
             return levelFromReading(this.reading(), this.dryReading, this.wetReading)
         }
@@ -142,10 +142,10 @@ namespace UNBdevWaterSensor {
         /** Check whether the sensor is reporting water. */
         //% blockId=unbdev_water_is_wet
         //% block="is $this wet?"
-        //% this.shadow=variables_get this.defl=sensor
+        //% this.shadow=variables_get this.defl=waterSensor
         //% group="Read"
         //% weight=80
-        //% help=github:unbdev-water/docs/reference/water-sensor/is-wet
+        //% help=github:unbdev-water/docs/reference/water/is-wet
         isWet(): boolean {
             this.reading()
             return this.wet
@@ -157,11 +157,11 @@ namespace UNBdevWaterSensor {
         // that is still null and the program would stop with an error.
         //% blockId=unbdev_water_on_state
         //% block="on $this $state"
-        //% this.shadow=variables_get this.defl=sensor
+        //% this.shadow=variables_get this.defl=waterSensor
         //% afterOnStart=true
         //% group="Events"
         //% weight=70
-        //% help=github:unbdev-water/docs/reference/water-sensor/on-state
+        //% help=github:unbdev-water/docs/reference/water/on-state
         onWaterState(state: WaterState, handler: () => void): void {
             if (state == WaterState.Wet) {
                 this.onWetHandler = handler
@@ -172,51 +172,51 @@ namespace UNBdevWaterSensor {
         }
 
         /** Set the raw readings that mean dry (0 %) and fully wet (100 %). */
-        //% blockId=unbdev_water_calibrate
+        //% blockId=unbdev_water_set_dry_and_wet_readings
         //% block="set $this dry reading to $dry and wet reading to $wet"
-        //% this.shadow=variables_get this.defl=sensor
+        //% this.shadow=variables_get this.defl=waterSensor
         //% dry.min=0 dry.max=1023 dry.defl=20
         //% wet.min=0 wet.max=1023 wet.defl=600
         //% group="Setup"
         //% weight=40
-        //% help=github:unbdev-water/docs/reference/water-sensor/calibrate
-        calibrate(dry: number, wet: number): void {
+        //% help=github:unbdev-water/docs/reference/water/set-dry-and-wet-readings
+        setDryAndWetReadings(dry: number, wet: number): void {
             if (dry < 0 || dry > MAX_READING || wet < 0 || wet > MAX_READING) return
             if (dry == wet) return
             this.dryReading = dry
             this.wetReading = wet
         }
 
-        /** Set the raw reading above which the sensor counts as wet. */
+        /** Set the water level (%) above which the sensor counts as wet. */
         //% blockId=unbdev_water_set_threshold
-        //% block="count $this as wet above $threshold"
-        //% this.shadow=variables_get this.defl=sensor
-        //% threshold.min=0 threshold.max=1023 threshold.defl=300
+        //% block="count $this as wet above $threshold \\% level"
+        //% this.shadow=variables_get this.defl=waterSensor
+        //% threshold.min=0 threshold.max=100 threshold.defl=50
         //% group="Setup"
         //% weight=30
-        //% help=github:unbdev-water/docs/reference/water-sensor/set-threshold
+        //% help=github:unbdev-water/docs/reference/water/set-threshold
         setThreshold(threshold: number): void {
-            if (threshold < 0 || threshold > MAX_READING) return
+            if (threshold < 0 || threshold > 100) return
             this.threshold = threshold
         }
 
         /** Set how many samples each reading averages. */
-        //% blockId=unbdev_water_set_samples
+        //% blockId=unbdev_water_set_smoothing
         //% block="set $this smoothing to $count readings"
-        //% this.shadow=variables_get this.defl=sensor
+        //% this.shadow=variables_get this.defl=waterSensor
         //% count.min=1 count.max=20 count.defl=5
         //% advanced=true
         //% weight=20
-        //% help=github:unbdev-water/docs/reference/water-sensor/set-samples
-        setSamples(count: number): void {
+        //% help=github:unbdev-water/docs/reference/water/set-smoothing
+        setSmoothing(count: number): void {
             this.samples = Math.constrain(Math.round(count), 1, MAX_SAMPLES)
         }
 
         // Every reading goes through here, so the events fire whether the
         // change was seen by the background poll or by a block in the
         // program.
-        private updateState(value: number): void {
-            const nowWet = nextWetState(this.wet, value, this.threshold)
+        private updateState(level: number): void {
+            const nowWet = nextWetState(this.wet, level, this.threshold)
             if (nowWet == this.wet) return
             this.wet = nowWet
             const handler = nowWet ? this.onWetHandler : this.onDryHandler
@@ -226,10 +226,10 @@ namespace UNBdevWaterSensor {
         private startPolling(): void {
             if (this.polling) return
             this.polling = true
-            const sensor = this
+            const waterSensor = this
             control.inBackground(function () {
                 while (true) {
-                    sensor.reading()
+                    waterSensor.reading()
                     basic.pause(POLL_INTERVAL_MS)
                 }
             })
@@ -239,11 +239,11 @@ namespace UNBdevWaterSensor {
     /** Create a water sensor on a UNBdev.board pin terminal. */
     //% blockId=unbdev_water_create
     //% block="UNBdev.board water sensor on $terminal"
-    //% terminal.defl=UNBdevWaterSensor.Terminal.P2
-    //% blockSetVariable="sensor"
+    //% terminal.defl=UNBdevWater.Terminal.P2
+    //% blockSetVariable="waterSensor"
     //% group="Read"
     //% weight=100
-    //% help=github:unbdev-water/docs/reference/water-sensor/create
+    //% help=github:unbdev-water/docs/reference/water/create
     export function createWaterSensor(terminal: Terminal): WaterSensor {
         return new WaterSensor(terminal)
     }

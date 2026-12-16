@@ -1,6 +1,6 @@
 {
     "name": "unbdev-water",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "Water-level sensor blocks for UNBdev.board pin terminals",
     "license": "MIT",
     "dependencies": {
@@ -10,14 +10,14 @@
     "files": [
         "watersensor.ts",
         "docs/water-sensor.md",
-        "docs/reference/water-sensor/create.md",
-        "docs/reference/water-sensor/reading.md",
-        "docs/reference/water-sensor/level.md",
-        "docs/reference/water-sensor/is-wet.md",
-        "docs/reference/water-sensor/on-state.md",
-        "docs/reference/water-sensor/calibrate.md",
-        "docs/reference/water-sensor/set-threshold.md",
-        "docs/reference/water-sensor/set-samples.md"
+        "docs/reference/water/create.md",
+        "docs/reference/water/reading.md",
+        "docs/reference/water/level.md",
+        "docs/reference/water/is-wet.md",
+        "docs/reference/water/on-state.md",
+        "docs/reference/water/set-dry-and-wet-readings.md",
+        "docs/reference/water/set-threshold.md",
+        "docs/reference/water/set-smoothing.md"
     ],
     "testFiles": [
         "test.ts"

@@ -3,7 +3,7 @@
 Set how many analog samples each water sensor reading averages.
 
 ```sig
-UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2).setSamples(5)
+UNBdevWater.createWaterSensor(UNBdevWater.Terminal.P2).setSmoothing(5)
 ```
 
 ## Parameters
@@ -22,10 +22,10 @@ so 20 samples take about 100 ms. Try it if the reading jumps around.
 Average 10 samples for a steadier graph.
 
 ```blocks
-let sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
-sensor.setSamples(10)
+let waterSensor = UNBdevWater.createWaterSensor(UNBdevWater.Terminal.P2)
+waterSensor.setSmoothing(10)
 basic.forever(function () {
-    serial.writeValue("water", sensor.reading())
+    serial.writeValue("water", waterSensor.reading())
     basic.pause(100)
 })
 ```

@@ -3,7 +3,7 @@
 Read the water level as a percentage of the calibrated range.
 
 ```sig
-UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2).level()
+UNBdevWater.createWaterSensor(UNBdevWater.Terminal.P2).level()
 ```
 
 ## Returns
@@ -29,16 +29,16 @@ Calibrate with your own sensor's numbers so the level uses its full range.
 Show the level as a bar graph on the LED screen.
 
 ```blocks
-let sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
+let waterSensor = UNBdevWater.createWaterSensor(UNBdevWater.Terminal.P2)
 basic.forever(function () {
-    led.plotBarGraph(sensor.level(), 100)
+    led.plotBarGraph(waterSensor.level(), 100)
     basic.pause(100)
 })
 ```
 
 ## See also
 
-**raw reading**, **set dry and wet readings**, **is sensor wet?**
+**raw reading**, **set dry and wet readings**, **is waterSensor wet?**
 
 ```package
 unbdev-water=github:UNB-ECE/pxt-unbdev-water

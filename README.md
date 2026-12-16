@@ -23,27 +23,27 @@ dialog. The package declares:
 
 ## Blocks
 
-After import, the **UNBdev.board Water Sensor** category provides:
+After import, the **UNBdev.board Water** category provides:
 
 * **UNBdev.board water sensor on P0/P1/P2** — create an instance and its
   variable.
 * **raw reading** — the raw averaged reading, 0 (dry) to 1023.
 * **water level (%)** — the reading scaled between the dry and wet
   calibration, 0 to 100.
-* **is sensor wet?** — `true` above the wet threshold.
-* **on sensor getting wet / drying out** — run code when the sensor changes state.
-* **set dry and wet readings** and **count sensor as wet above …** — tune the sensor.
-* **set sensor smoothing to … readings** (advanced) — smoothing.
+* **is waterSensor wet?** — `true` above the wet limit (a water level, 50 % by default).
+* **on waterSensor getting wet / drying out** — run code when the sensor changes state.
+* **set dry and wet readings** and **count waterSensor as wet above …** — tune the sensor.
+* **set waterSensor smoothing to … readings** (advanced) — smoothing.
 
 A typical program:
 
 ```blocks
-let sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
-sensor.onWaterState(UNBdevWaterSensor.WaterState.Wet, function () {
+let waterSensor = UNBdevWater.createWaterSensor(UNBdevWater.Terminal.P2)
+waterSensor.onWaterState(UNBdevWater.WaterState.Wet, function () {
     music.playTone(Note.C5, music.beat(BeatFraction.Eighth))
 })
 basic.forever(function () {
-    led.plotBarGraph(sensor.level(), 100)
+    led.plotBarGraph(waterSensor.level(), 100)
     basic.pause(100)
 })
 ```
@@ -66,9 +66,9 @@ unbdev-water=github:UNB-ECE/pxt-unbdev-water
 
 The driver is a class whose calibration and wet/dry state belong to one
 sensor. Each reading averages several samples. The wet/dry decision has a
-small hysteresis band so a reading on the threshold does not flicker, and the
+small hysteresis band so a level on the wet limit does not flicker, and the
 wet/dry events fire once per change. The defaults (dry `20`, wet `600`,
-threshold `300`, `5` samples) come from the ENGG 1102 water sensor test
+wet limit `50` %, `5` samples) come from the ENGG 1102 water sensor test
 program; calibrate each sensor before relying on the level.
 
 See [the water sensor guide](docs/water-sensor.md) for wiring, calibration,

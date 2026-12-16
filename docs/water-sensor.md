@@ -33,31 +33,31 @@ contacts beside them), labelled **GND, P0, P1, P2, P8, 3.3V**.
 
 ## Blocks
 
-Open the **UNBdev.board Water Sensor** category and place the create block:
+Open the **UNBdev.board Water** category and place the create block:
 
 * **UNBdev.board water sensor on P0/P1/P2** — creates an instance and a
-  variable called **sensor**. Put it in **on start**.
+  variable called **waterSensor**. Put it in **on start**.
 * **raw reading** — the raw averaged reading, 0 (dry) to 1023.
 * **water level (%)** — the reading as a percentage between the dry and wet
   calibration readings.
-* **is sensor wet?** — `true` above the wet threshold.
-* **on sensor getting wet / drying out** — runs code when the sensor changes state.
+* **is waterSensor wet?** — `true` above the wet limit (a water level, 50 % by default).
+* **on waterSensor getting wet / drying out** — runs code when the sensor changes state.
 * **set dry and wet readings** — the raw readings that mean 0 % and 100 %.
-* **count sensor as wet above …** — the raw reading above which the sensor counts as
+* **count waterSensor as wet above …** — the raw reading above which the sensor counts as
   wet.
-* **set sensor smoothing to … readings** (advanced) — how many samples each
+* **set waterSensor smoothing to … readings** (advanced) — how many samples each
   reading averages.
 
 A typical program shows the level as a bar graph and beeps when the sensor
 gets wet:
 
 ```blocks
-let sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
-sensor.onWaterState(UNBdevWaterSensor.WaterState.Wet, function () {
+let waterSensor = UNBdevWater.createWaterSensor(UNBdevWater.Terminal.P2)
+waterSensor.onWaterState(UNBdevWater.WaterState.Wet, function () {
     music.playTone(Note.C5, music.beat(BeatFraction.Eighth))
 })
 basic.forever(function () {
-    led.plotBarGraph(sensor.level(), 100)
+    led.plotBarGraph(waterSensor.level(), 100)
     basic.pause(100)
 })
 ```
@@ -71,8 +71,8 @@ takes about 20 ms.
 |---|---|---|
 | Dry reading | `20` | Raw reading with the sensor dry; **water level** is 0 % here. |
 | Wet reading | `600` | Raw reading with the sensor in water up to the line on the sensor; **water level** is 100 % here. |
-| Wet threshold | `300` | Above this reading the sensor counts as wet. |
-| Samples | `5` | Readings averaged per measurement. |
+| Wet limit | `50` % | Above this water level the sensor counts as wet. |
+| Smoothing | `5` | Readings averaged per measurement. |
 
 The defaults come from the ENGG 1102 water sensor test program. Every sensor
 and every water sample differs, so calibrate before relying on the level:
@@ -80,16 +80,17 @@ and every water sample differs, so calibrate before relying on the level:
 1. Send the raw reading to the Data Viewer:
 
    ```blocks
-   let sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
+   let waterSensor = UNBdevWater.createWaterSensor(UNBdevWater.Terminal.P2)
    basic.forever(function () {
-       serial.writeValue("water", sensor.reading())
+       serial.writeValue("water", waterSensor.reading())
        basic.pause(100)
    })
    ```
 
 2. Note the number with the sensor dry, then with it dipped up to its line.
 3. Put those two numbers in **set dry and wet readings** at the start of the
-   program, and set the wet threshold somewhere between them.
+   program. The wet limit is a percentage of that range, so it does not need
+   to change when the calibration does.
 
 Readings outside the calibration are clamped, so **water level** is always
 0 to 100. Calibration readings outside 0 to 1023, or a dry reading equal to
@@ -97,17 +98,17 @@ the wet reading, are ignored and the previous calibration is kept.
 
 ## Wet and dry
 
-A dry sensor becomes wet when the reading goes **above** the threshold. A wet
-sensor becomes dry only when the reading falls more than 20 below the
-threshold. That gap stops a reading that sits on the threshold from firing
-the wet and dry events over and over. With a threshold below 20 the gap would
-reach below 0, so the sensor then becomes dry at a reading of 0.
+A dry sensor becomes wet when the **water level** goes **above** the wet
+limit (50 % by default). A wet sensor becomes dry only when the level falls
+more than 5 % below the limit. That gap stops a level that sits on the limit
+from firing the wet and dry events over and over. With a limit below 5 % the
+gap would reach below 0 %, so the sensor then becomes dry at a level of 0 %.
 
-MakeCode sets up the **on sensor …** events after **on start**, so the create
+MakeCode sets up the **on waterSensor …** events after **on start**, so the create
 block in **on start** has made the sensor before the events use it.
 
-**is sensor wet?**, **raw reading**, and **water level** all update the same state,
-and so does the background check that starts with the first **on sensor …**
+**is waterSensor wet?**, **raw reading**, and **water level** all update the same state,
+and so does the background check that starts with the first **on waterSensor …**
 block (one reading every 100 ms). An event therefore fires once per change,
 whichever of them saw it first. A handler runs in its own background fiber,
 so a long handler does not stop the readings.
@@ -119,15 +120,15 @@ blocks. The servo on the Servo 2 header (P1) follows the level, and the
 screen shows an umbrella while the sensor is wet.
 
 ```typescript
-const sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
-sensor.calibrate(20, 600)
-sensor.setThreshold(300)
-sensor.onWaterState(UNBdevWaterSensor.WaterState.Wet, function () {
+const waterSensor = UNBdevWater.createWaterSensor(UNBdevWater.Terminal.P2)
+waterSensor.setDryAndWetReadings(20, 600)
+waterSensor.setThreshold(50)
+waterSensor.onWaterState(UNBdevWater.WaterState.Wet, function () {
     music.playTone(Note.C5, music.beat(BeatFraction.Eighth))
 })
 let lastAngle = -1
 basic.forever(function () {
-    const level = sensor.level()
+    const level = waterSensor.level()
     const angle = Math.round(level * 180 / 100)
     serial.writeValue("water", level)
     // Ignore small changes so sensor noise does not make the servo buzz.
@@ -135,7 +136,7 @@ basic.forever(function () {
         pins.servoWritePin(AnalogPin.P1, angle)
         lastAngle = angle
     }
-    if (sensor.isWet()) {
+    if (waterSensor.isWet()) {
         basic.showIcon(IconNames.Umbrella)
     } else {
         led.plotBarGraph(level, 100)
@@ -153,7 +154,7 @@ must be plugged in and switched on.
 |---|---|
 | Reading stays near 0 even in water | **S** is on the terminal chosen in the create block, and **+** is on **3.3V**. |
 | Reading is high when dry | The sensor is wet or dirty; dry and wipe it. |
-| Reading jumps around | Increase the samples per reading, and keep music and tones off **P0**. |
+| Reading jumps around | Increase the smoothing, and keep music and tones off **P0**. |
 | Servo jitters or the board resets | The servo needs the power adapter. |
 | Sad face or error code at start (JavaScript) | The `createWaterSensor` line must come **before** any `onWaterState` line. In Blocks, put the create block in **on start**. |
 

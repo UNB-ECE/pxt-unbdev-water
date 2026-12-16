@@ -3,7 +3,7 @@
 Set the raw readings that mean dry (0 %) and fully wet (100 %).
 
 ```sig
-UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2).calibrate(20, 600)
+UNBdevWater.createWaterSensor(UNBdevWater.Terminal.P2).setDryAndWetReadings(20, 600)
 ```
 
 ## Parameters
@@ -24,7 +24,7 @@ numbers:
    **wet**.
 4. Put both numbers in this block in **on start**, under the create block.
 
-Calibration changes only **water level**. The wet/dry decision uses **count sensor as wet above …**. Numbers outside 0 to 1023, or a dry number equal to the wet
+Calibration changes **water level**, and so also when the sensor counts as wet: that decision compares the level with **count waterSensor as wet above … % level**. Numbers outside 0 to 1023, or a dry number equal to the wet
 number, are ignored and the previous calibration is kept.
 
 ## Example
@@ -32,17 +32,17 @@ number, are ignored and the previous calibration is kept.
 A sensor that read 15 dry and 520 in water.
 
 ```blocks
-let sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
-sensor.calibrate(15, 520)
+let waterSensor = UNBdevWater.createWaterSensor(UNBdevWater.Terminal.P2)
+waterSensor.setDryAndWetReadings(15, 520)
 basic.forever(function () {
-    led.plotBarGraph(sensor.level(), 100)
+    led.plotBarGraph(waterSensor.level(), 100)
     basic.pause(100)
 })
 ```
 
 ## See also
 
-**raw reading**, **water level**, **count sensor as wet above …**
+**raw reading**, **water level**, **count waterSensor as wet above …**
 
 ```package
 unbdev-water=github:UNB-ECE/pxt-unbdev-water

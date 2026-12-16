@@ -3,10 +3,10 @@
 Create a water-level sensor on a UNBdev.board pin terminal.
 
 ```sig
-UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
+UNBdevWater.createWaterSensor(UNBdevWater.Terminal.P2)
 ```
 
-The block makes a variable called **sensor** that holds the water sensor. All
+The block makes a variable called **waterSensor** that holds the water sensor. All
 the other water sensor blocks use that variable.
 
 ## Parameters
@@ -17,7 +17,7 @@ the other water sensor blocks use that variable.
 ## Returns
 
 * A water sensor. It starts with the default calibration (dry 20, wet 600) and
-  wet threshold (300).
+  wet limit (50 %).
 
 ## Wiring
 
@@ -37,8 +37,8 @@ the other water sensor blocks use that variable.
 
 ## Put it in on start
 
-Place this block in **on start**, before anything else uses **sensor**. The
-**on sensor getting wet / drying out** blocks are set up after **on start** finishes,
+Place this block in **on start**, before anything else uses **waterSensor**. The
+**on waterSensor getting wet / drying out** blocks are set up after **on start** finishes,
 so the sensor already exists when they start.
 
 ## Example
@@ -46,16 +46,16 @@ so the sensor already exists when they start.
 Show the water level as a number.
 
 ```blocks
-let sensor = UNBdevWaterSensor.createWaterSensor(UNBdevWaterSensor.Terminal.P2)
+let waterSensor = UNBdevWater.createWaterSensor(UNBdevWater.Terminal.P2)
 basic.forever(function () {
-    basic.showNumber(sensor.level())
+    basic.showNumber(waterSensor.level())
     basic.pause(500)
 })
 ```
 
 ## See also
 
-**raw reading**, **water level**, **set dry and wet readings**, **count sensor as wet above …**
+**raw reading**, **water level**, **set dry and wet readings**, **count waterSensor as wet above …**
 
 ```package
 unbdev-water=github:UNB-ECE/pxt-unbdev-water
