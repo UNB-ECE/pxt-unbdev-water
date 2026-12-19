@@ -18,7 +18,7 @@ Add `https://github.com/UNB-ECE/pxt-unbdev-water` in the MakeCode Extensions
 dialog. The package declares:
 
 ```json
-"unbdev-board": "github:unb-ece/pxt-unbdev-board#v0.3.0"
+"unbdev-board": "github:unb-ece/pxt-unbdev-board#v0.5.2"
 ```
 
 ## Blocks
